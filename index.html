@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111a20">
+<title>Pacific Run — San Vista</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111a20;color:#f7f5ed;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}body{user-select:none;-webkit-user-select:none}canvas{display:block;position:fixed;inset:0;outline:0}#vignette{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,14,20,.4),transparent 23%,transparent 67%,rgba(4,10,13,.52));z-index:2}#topbar{position:fixed;z-index:4;left:30px;right:30px;top:24px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}.brand{font-size:12px;letter-spacing:.19em;font-weight:800;color:#d4e7e5;text-shadow:0 2px 10px #000}.brand b{color:#e9bb76}.mission{position:absolute;left:50%;transform:translateX(-50%);top:0;width:min(330px,42vw);text-align:center;padding:11px 20px;background:rgba(13,25,31,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);border-radius:4px}.mission small{display:block;color:#e8bd7d;text-transform:uppercase;letter-spacing:.18em;font-size:9px;font-weight:800;margin-bottom:4px}.mission strong{font-size:13px;letter-spacing:.04em}.right-info{display:flex;gap:10px;align-items:flex-start}.pill{padding:10px 14px;background:rgba(13,25,31,.52);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(10px);font-size:11px;letter-spacing:.08em;border-radius:3px}.pill span{color:#e6bc7a;font-weight:800}.speedbox{position:fixed;z-index:4;bottom:30px;right:36px;text-align:right;text-shadow:0 3px 18px #000}.speedbox strong{font-size:42px;font-weight:300;letter-spacing:-.06em}.speedbox small{font-size:10px;letter-spacing:.2em;color:#e4bd7e;margin-left:8px}.speedbox .gear{font-size:10px;letter-spacing:.15em;color:#c4d1ca;margin-top:1px}.help{position:fixed;z-index:4;left:30px;bottom:27px;font-size:10px;letter-spacing:.07em;color:rgba(241,243,231,.78);text-shadow:0 2px 8px #000}.help kbd{font:inherit;color:#efc37f;border:1px solid rgba(255,255,255,.27);padding:4px 6px;margin-right:4px;border-radius:2px}.crosshair{position:fixed;z-index:4;left:50%;top:53%;width:8px;height:8px;border:1px solid rgba(255,255,255,.65);border-radius:50%;transform:translate(-50%,-50%);opacity:.35;pointer-events:none}.toast{position:fixed;z-index:5;top:20%;left:50%;transform:translate(-50%,-10px);opacity:0;transition:.35s;padding:10px 18px;background:#132329d9;border:1px solid #eac17e;color:#ffe2b1;font-size:11px;letter-spacing:.16em;text-transform:uppercase;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}#map{position:fixed;z-index:4;right:30px;bottom:100px;width:122px;height:122px;border-radius:50%;border:1px solid rgba(238,215,171,.6);background:rgba(10,23,27,.8);box-shadow:0 5px 25px #0007}.screen{position:fixed;z-index:10;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,rgba(7,16,19,.78),rgba(7,16,19,.28) 70%),linear-gradient(0deg,rgba(7,16,19,.5),transparent 60%);transition:opacity .65s,visibility .65s}.screen.hidden{opacity:0;visibility:hidden;pointer-events:none}.title-card{width:min(540px,88vw);margin-left:min(8vw,130px);margin-right:auto}.eyebrow{color:#e2b873;font-size:10px;letter-spacing:.3em;font-weight:800;margin-bottom:20px}.title-card h1{font-size:clamp(48px,7vw,88px);line-height:.88;letter-spacing:-.065em;margin:0 0 22px;font-weight:800;text-shadow:0 5px 40px #0008}.title-card h1 span{display:block;color:#e2b873;font-weight:300}.title-card p{max-width:370px;color:rgba(240,242,231,.75);font-size:13px;line-height:1.7;margin:0 0 29px}.start{appearance:none;cursor:pointer;border:0;background:#e4bb7a;color:#132023;padding:15px 24px;font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;transition:.2s}.start:hover{background:#f4d39a;transform:translateY(-2px)}.start em{font-style:normal;margin-left:25px;font-size:17px}.footnote{margin-top:18px;font-size:9px;letter-spacing:.12em;color:rgba(239,243,231,.5)}.touch-controls{display:none;position:fixed;z-index:5;inset:auto 0 18px;justify-content:space-between;padding:0 18px;pointer-events:none}.touch-cluster{display:flex;gap:9px;align-items:flex-end;pointer-events:auto}.touch-btn{width:54px;height:54px;border-radius:50%;border:1px solid #ffffff55;background:#12222988;color:#fff;font-size:18px;backdrop-filter:blur(8px);touch-action:none}.touch-btn.gas{height:68px;width:68px;background:#dcae698c}.touch-btn:active{background:#e2b873;color:#102025}@media(max-width:700px){#topbar{left:14px;right:14px;top:13px}.brand{font-size:9px}.mission{top:42px;width:210px;padding:8px}.mission strong{font-size:11px}.pill{padding:8px;font-size:9px}.right-info .pill:nth-child(2){display:none}.help{display:none}.speedbox{right:18px;bottom:24px}.speedbox strong{font-size:33px}#map{right:14px;bottom:102px;width:88px;height:88px}.touch-controls{display:flex}.title-card{margin:0 auto;text-align:center}.title-card p{margin-left:auto;margin-right:auto}.footnote{line-height:1.7}.crosshair{top:50%}}@media(min-width:701px) and (max-height:600px){.title-card h1{font-size:56px}.title-card p{margin-bottom:15px}.screen{align-items:center}}
+
+</style>
+</head>
+<body>
+<div id="vignette"></div>
+<div id="topbar"><div class="brand">SV <b>///</b> SAN VISTA</div><div class="mission"><small id="mission-label">FREE ROAM</small><strong id="mission-text">Cruise the coast. Find your next run.</strong></div><div class="right-info"><div class="pill">CASH&nbsp; <span id="cash">$ 2,450</span></div><div class="pill">DISTANCE&nbsp; <span id="distance">0.0 KM</span></div></div></div>
+<div class="crosshair"></div><div id="toast" class="toast">New route unlocked</div>
+<canvas id="map" width="244" height="244"></canvas>
+<div class="speedbox"><div><strong id="speed">000</strong><small>KM/H</small></div><div class="gear" id="gear">PARKED &nbsp;·&nbsp; E TO DRIVE</div></div>
+<div class="help"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> DRIVE &nbsp; <kbd>SPACE</kbd> HANDBRAKE &nbsp; <kbd>E</kbd> ENTER / EXIT &nbsp; <kbd>R</kbd> RESET</div>
+<div class="touch-controls"><div class="touch-cluster"><button class="touch-btn" data-key="a">◀</button><button class="touch-btn" data-key="d">▶</button><button class="touch-btn" data-key="s">▼</button></div><div class="touch-cluster"><button class="touch-btn" data-key="e">E</button><button class="touch-btn" data-key="space">◉</button><button class="touch-btn gas" data-key="w">▲</button></div></div>
+<div class="screen" id="intro"><div class="title-card"><div class="eyebrow">A SUNSET CITY DRIVING STORY</div><h1>PACIFIC<span>RUN.</span></h1><p>One long evening in San Vista. Take the wheel, chase the coast, and make the city yours. Your first delivery is waiting downtown.</p><button class="start" id="start">START YOUR NIGHT <em>↗</em></button><div class="footnote">WASD TO DRIVE &nbsp;·&nbsp; E TO ENTER YOUR CAR &nbsp;·&nbsp; BUILT FOR DESKTOP + MOBILE</div></div></div>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const $=s=>document.querySelector(s), scene=new THREE.Scene();
+scene.background=new THREE.Color(0x91aeb6);scene.fog=new THREE.FogExp2(0x91aeb6,.00155);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,1100);
+const renderer=new THREE.WebGLRenderer({canvas:$('#game-canvas')||document.createElement('canvas'),antialias:true,powerPreference:'high-performance'});
+// Keep the game canvas behind the HUD.
+if(!renderer.domElement.parentNode){renderer.domElement.id='game-canvas';document.body.prepend(renderer.domElement)}
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+const hemi=new THREE.HemisphereLight(0xd7ebef,0x506151,2.1);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffd09b,3.5);sun.position.set(-150,220,-90);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-260;sun.shadow.camera.right=260;sun.shadow.camera.top=260;sun.shadow.camera.bottom=-260;sun.shadow.bias=-.0002;scene.add(sun);
+const fill=new THREE.DirectionalLight(0x9abdc9,1.2);fill.position.set(100,90,130);scene.add(fill);
+const mat=(color,rough=.85,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
+const boxGeo=new THREE.BoxGeometry(1,1,1), cylGeo=new THREE.CylinderGeometry(1,1,1,10);
+function block(parent,geo,material,x,y,z,sx,sy,sz,cast=false,receive=true){const o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=cast;o.receiveShadow=receive;parent.add(o);return o}
+// Warm evening sky, distant terrain and the coastal city floor.
+const ground=mat(0x718575);block(scene,new THREE.PlaneGeometry(1000,1000),ground,0,-.55,0,1,1,1,false,true).rotation.x=-Math.PI/2;
+const roadMat=mat(0x343c40,.96),sidewalk=mat(0xa8a69b),curb=mat(0xc0b9a6),lineWhite=mat(0xd9d3b9),lineGold=mat(0xdcb76b);
+const cityGroup=new THREE.Group();scene.add(cityGroup);
+function flat(x,z,sx,sz,material,y=-.17){block(cityGroup,boxGeo,material,x,y,z,sx,.18,sz,false,true)}
+// Streets: wide, quiet avenues, sunlit pavements and center dashes.
+for(let i=0;i<6;i++){const q=-250+i*100;flat(q,0,18,520,roadMat,-.32);flat(0,q,520,18,roadMat,-.32);
+ for(const s of [-1,1]){flat(q+s*10.2,0,2.2,520,sidewalk,-.32);flat(0,q+s*10.2,520,2.2,sidewalk,-.32)}
+ for(let p=-246;p<250;p+=14){block(cityGroup,boxGeo,lineGold,q,-.205,p,.16,.025,6,false,false);block(cityGroup,boxGeo,lineGold,p,-.205,q,6,.025,.16,false,false)}
+}
+const palettes=[['#b6a998','#eed093'],['#9daba4','#ffdca0'],['#d1b596','#ffe2ad'],['#858f91','#f3c97e'],['#c2bcb0','#f9dba4'],['#a5a69a','#f8d28e'],['#9daeb0','#f0d1a0']];
+const facades=palettes.map(([wall,glow],i)=>{const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');x.fillStyle=wall;x.fillRect(0,0,256,256);x.fillStyle='rgba(30,43,43,.35)';for(let y=0;y<256;y+=64)x.fillRect(0,y,256,3);for(let y=10;y<250;y+=24)for(let z=8;z<250;z+=30){const lit=Math.random()>.24;x.fillStyle=lit?glow:'#263a40';x.fillRect(z,y,17,13);x.fillStyle=lit?'rgba(255,244,208,.35)':'rgba(100,150,164,.3)';x.fillRect(z+2,y+2,4,9)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return new THREE.MeshStandardMaterial({map:t,roughness:.82})});
+const roofMats=[mat(0x737772),mat(0x8b8173),mat(0x626d6b)];
+const seeded=()=>Math.random();
+// A dense patchwork of apartments, shops and sunlit mid-rise blocks.
+for(let ix=0;ix<5;ix++)for(let iz=0;iz<5;iz++){const cx=-200+ix*100,cz=-200+iz*100;
+ flat(cx,cz,78,78,ix===0&&iz>2?mat(0x778776):mat(0x96958b),-.42);
+ // plaza and palms at the waterfront quarter
+ if(ix===0&&iz===4){flat(cx,cz,54,54,mat(0x8e9a86),-.28);continue}
+ const count=2+(Math.random()>.55?1:0);
+ for(let b=0;b<count;b++){const w=count===2?27:21,d=count===2?30:24;const x=cx+(b%2?18:-18)+(Math.random()*5-2.5),z=cz+(b>=2?18:-17)+(Math.random()*5-2.5);const h=12+Math.random()*36;
+ const building=new THREE.Group();building.position.set(x,0,z);cityGroup.add(building);block(building,boxGeo,facades[Math.floor(Math.random()*facades.length)],0,h/2,0,w,h,d,true,true);
+ block(building,boxGeo,roofMats[Math.floor(Math.random()*roofMats.length)],0,h+.15,0,w+.4,.35,d+.4,true,true);
+ // Low storefront band and roof equipment make each silhouette feel lived in.
+ if(h>19){block(building,boxGeo,mat(0x4b5553),0,2.2,d/2+.03,w*.74,3,.08,false,false)}
+ for(let a=0;a<1+Math.floor(Math.random()*3);a++){const ax=(Math.random()-.5)*w*.62,az=(Math.random()-.5)*d*.62;block(building,boxGeo,mat(0x707875),ax,h+.65,az,2+Math.random()*2,1+Math.random(),2,false,false)}
+ }
+ // Street trees and tiny landscaped pockets on each block edge.
+ for(const [tx,tz] of [[cx-34,cz-34],[cx+34,cz-34],[cx-34,cz+34],[cx+34,cz+34]]){if(Math.random()<.72)makeTree(tx,tz,Math.random()>.35)}
+}
+function makeTree(x,z,palm=false){const trunk=mat(palm?0x806442:0x6c553e),leaf=mat(palm?0x47745d:0x496d4e);block(cityGroup,cylGeo,trunk,x,2,z,.45,4,.45,true);if(palm){for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const limb=block(cityGroup,boxGeo,leaf,x+Math.cos(a)*1.25,4.05,z+Math.sin(a)*1.25,2.6,.18,.48,false);limb.rotation.y=-a}}else{for(const [dy,s] of [[3.2,3],[4.2,2.5],[5.1,1.8]])block(cityGroup,new THREE.SphereGeometry(1,8,6),leaf,x,dy,z,s,s*.72,s,false)}
+}
+// Long coastal promenade and turquoise bay.
+const waterMat=new THREE.MeshStandardMaterial({color:0x4a8f98,roughness:.34,metalness:.12});block(scene,new THREE.PlaneGeometry(210,600),waterMat,-360,-.38,0,1,1,1,false,false).rotation.x=-Math.PI/2;
+flat(-258,0,4,520,curb,-.25);
+// Old-fashioned lamps, benches and crosswalk bars give the avenues scale.
+for(let i=0;i<6;i++){const q=-250+i*100;for(let p=-225;p<=225;p+=50){for(const s of [-1,1]){const x=q+s*12,z=p;block(cityGroup,cylGeo,mat(0x344347),x,3.1,z,.12,6,.12,true);block(cityGroup,boxGeo,mat(0xe6c68b,.35),x,6.12,z,.6,.18,.6,false);block(cityGroup,boxGeo,mat(0x293a3c),x,5.72,z,.12,1.1,.12,false)}const x=p,z=q;block(cityGroup,cylGeo,mat(0x344347),x,3.1,z,.12,6,.12,true);block(cityGroup,boxGeo,mat(0xe6c68b,.35),x,6.12,z,.6,.18,.6,false)}}
+for(let n=-2;n<=2;n++){const q=n*100;for(let k=-1;k<=1;k++)for(let m=0;m<5;m++){block(cityGroup,boxGeo,lineWhite,q+12+m*1.15,-.19,q+k*2.2,.75,.035,1.35,false,false);block(cityGroup,boxGeo,lineWhite,q+k*2.2,-.19,q+12+m*1.15,1.35,.035,.75,false,false)}}
+// Detailed compact coupes with glass, lamps, wheels and a soft shadow.
+function makeCar(color=0x3d8584){const g=new THREE.Group(),paint=mat(color,.3,.45),dark=mat(0x141b1e,.38,.2),glass=new THREE.MeshStandardMaterial({color:0x8eb2b8,roughness:.22,metalness:.3,transparent:true,opacity:.78}),rubber=mat(0x171b1c,.9),chrome=mat(0xb4b6a8,.27,.75),lamp=new THREE.MeshStandardMaterial({color:0xffe7b5,emissive:0xffbc62,emissiveIntensity:1.4});
+ block(g,boxGeo,paint,0,.72,0,2.15,.7,4.25,true,true);block(g,boxGeo,paint,0,1.18,-.25,1.68,.76,2.3,true,true);
+ block(g,boxGeo,glass,0,1.24,.95,1.53,.51,.075,false,false);block(g,boxGeo,glass,0,1.25,-1.43,1.5,.48,.07,false,false);
+ for(const side of [-1,1])block(g,boxGeo,glass,side*.85,1.24,-.23,.06,.46,1.72,false,false);
+ for(const x of [-.57,.57]){block(g,boxGeo,dark,x,1.16,-.28,.055,.51,2.1,false,false);block(g,boxGeo,chrome,x,.71,2.05,.12,.09,.05,false,false)}
+ for(const x of [-.77,.77])for(const z of [-1.36,1.43]){const wheel=block(g,new THREE.CylinderGeometry(.39,.39,.24,16),rubber,x,.42,z,.96,1,1,true);wheel.rotation.z=Math.PI/2;const hub=block(g,new THREE.CylinderGeometry(.2,.2,.255,12),chrome,x,.42,z,1,1,1,false);hub.rotation.z=Math.PI/2}
+ for(const x of [-.72,.72]){block(g,boxGeo,lamp,x,.82,2.14,.34,.19,.08,false);block(g,boxGeo,mat(0x9f312b),x,.79,-2.14,.28,.14,.06,false)}
+ block(g,boxGeo,dark,0,.32,0,1.6,.12,3.7,false,false);return g}
+const player=makeCar(0x3c8987);player.position.set(0,0,0);scene.add(player);
+const traffic=[];const trafficColors=[0xc75d45,0xd3a85d,0x506c92,0xe3dfd1,0x4b5754,0x846b91];
+for(let i=0;i<13;i++){const axis=Math.random()<.5?'x':'z',lane=(Math.random()<.5?-1:1)*4.3,line=Math.floor(Math.random()*6)*100-250,sgn=Math.random()<.5?1:-1;const car=makeCar(trafficColors[i%trafficColors.length]);car.scale.setScalar(.82);car.position.set(axis==='x'?-250+Math.random()*500:line+lane,0,axis==='z'?-250+Math.random()*500:line+lane);car.rotation.y=axis==='x'?(sgn>0?Math.PI/2:-Math.PI/2):(sgn>0?0:Math.PI);scene.add(car);traffic.push({car,axis,line:line+lane,sgn,speed:5+Math.random()*4})}
+// Lighting, particles and distant skyline silhouettes.
+const sunDisc=new THREE.Mesh(new THREE.SphereGeometry(13,24,12),new THREE.MeshBasicMaterial({color:0xffd09a,fog:false}));sunDisc.position.set(-460,155,-440);scene.add(sunDisc);
+for(let i=0;i<45;i++){const h=35+Math.random()*105,w=16+Math.random()*24,d=16+Math.random()*20,x=-280-i*14,z=-280-Math.random()*100;block(scene,boxGeo,mat(0x6c7f82),x,h/2,z,w,h,d,true,true)}
+const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '){keys.space=true;e.prevent.preventDefault?.()}});addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;if(e.key===' ')keys.space=false});
+document.querySelectorAll('.touch-btn').forEach(b=>{const k=b.dataset.key;const set=v=>{keys[k]=v};b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);set(true)});b.addEventListener('pointerup',()=>set(false));b.addEventListener('pointercancel',()=>set(false))});
+let active=false,speed=0,heading=0,distance=0,last=performance.now(),cool=0,startPos=new THREE.Vector3(0,0,16);
+$('#start').onclick=()=>{$('#intro').classList.add('hidden');active=true;$('#mission-label').textContent='CURRENT JOB';$('#mission-text').textContent='Coastal Run — meet the mark downtown';player.position.copy(startPos);showToast('Route started')};
+let inCar=true;
+function showToast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>e.classList.remove('show'),1800)}
+function resetCar(){player.position.set(0,0,16);player.rotation.set(0,0,0);speed=0;heading=0;showToast('Vehicle recovered')}
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r')resetCar();if(e.key.toLowerCase()==='e'){if(cool<=0){inCar=!inCar;cool=.6;showToast(inCar?'Vehicle entered':'Vehicle parked');$('#gear').textContent=inCar?'DRIVE':'ON FOOT'}}});
+function update(dt){if(!active){speed*=.94}else if(inCar){const acc=(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0);const brake=keys.space?1:0;const turn=(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0);const max=58; if(acc)speed+=acc*(acc>0?34:20)*dt;else speed*=Math.pow(.94,dt*60);if(brake)speed*=Math.pow(.965,dt*60);speed=THREE.MathUtils.clamp(speed,-18,max);if(Math.abs(speed)>1.2&&turn)heading+=turn*(keys.space?.075:.038)*dt*60*(speed>=0?1:-1)*THREE.MathUtils.clamp(Math.abs(speed)/25,.35,1);player.rotation.y=heading;if(Math.abs(speed)>.08){const forward=new THREE.Vector3(Math.sin(heading),0,Math.cos(heading));player.position.addScaledVector(forward,speed*dt);distance+=Math.abs(speed*dt)*.001*1.6}}
+ player.position.x=THREE.MathUtils.clamp(player.position.x,-238,238);player.position.z=THREE.MathUtils.clamp(player.position.z,-238,238);cool=Math.max(0,cool-dt);
+ for(const t of traffic){const v=t.speed*t.sgn*dt;if(t.axis==='x')t.car.position.x+=v;else t.car.position.z+=v;if(t.car.position.x>255)t.car.position.x=-255;if(t.car.position.x<-255)t.car.position.x=255;if(t.car.position.z>255)t.car.position.z=-255;if(t.car.position.z<-255)t.car.position.z=255}
+ $('#speed').textContent=String(Math.round(Math.abs(speed*3.2))).padStart(3,'0');$('#gear').innerHTML=(Math.abs(speed)<1?'PARKED':Math.round(speed)>0?'D &nbsp;·&nbsp; '+(Math.abs(speed)>42?'4':Math.abs(speed)>25?'3':'2'):'R')+' &nbsp;·&nbsp; '+(inCar?'E TO EXIT':'E TO ENTER');$('#distance').textContent=(distance).toFixed(1)+' KM';$('#cash').textContent='$ '+Math.round(2450+distance*850).toLocaleString();
+}
+function drawMap(){const c=$('#map'),x=c.getContext('2d');x.clearRect(0,0,244,244);x.fillStyle='rgba(15,37,42,.96)';x.fillRect(0,0,244,244);x.strokeStyle='rgba(211,221,197,.42)';x.lineWidth=7;for(let i=-250;i<=250;i+=100){let p=(i+250)/500*244;x.beginPath();x.moveTo(p,0);x.lineTo(p,244);x.stroke();x.beginPath();x.moveTo(0,p);x.lineTo(244,p);x.stroke()}x.strokeStyle='#dfb77a';x.lineWidth=2;x.beginPath();x.moveTo(20,122);x.lineTo((player.position.x+250)/500*244,(player.position.z+250)/500*244);x.stroke();const px=(player.position.x+250)/500*244,pz=(player.position.z+250)/500*244;x.fillStyle='#f2c46f';x.beginPath();x.moveTo(px,pz-8);x.lineTo(px+6,pz+7);x.lineTo(px-6,pz+7);x.closePath();x.fill()}
+function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;update(dt);
+ // Chase camera with soft hover and cinematic offset.
+ const behind=new THREE.Vector3(-Math.sin(heading)*13,7,-Math.cos(heading)*13);const desired=new THREE.Vector3().copy(player.position).add(behind);camera.position.lerp(desired,1-Math.pow(.012,dt));const look=new THREE.Vector3().copy(player.position).add(new THREE.Vector3(Math.sin(heading)*10,1.4,Math.cos(heading)*10));camera.lookAt(look);camera.fov=THREE.MathUtils.lerp(camera.fov,62+Math.min(Math.abs(speed)*.12,7),.06);camera.updateProjectionMatrix();
+ sun.position.x=-150+Math.sin(now*.00003)*20;drawMap();renderer.render(scene,camera)}
+camera.position.set(0,7,-13);camera.lookAt(0,0,0);requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.setSize(innerWidth,innerHeight)});
+
+</script>
+</body>
+</html>
